@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Upgrade to Pro — Explain This</title>
+  <link rel="stylesheet" href="checkout.css" />
+</head>
+<body>
+  <div class="card">
+    <div class="card__beam"></div>
+    <div class="card__inner">
+      <div class="brand-mark"></div>
+      <h1>Explain This — Pro</h1>
+      <p class="subtitle">Unlimited AI explanations, anywhere you read.</p>
+
+      <div class="price">₹100</div>
+      <div class="price__period">per month, cancel anytime</div>
+
+      <ul class="features">
+        <li>Unlimited explanations, no daily cap</li>
+        <li>Full explanation history, searchable</li>
+        <li>Adjustable depth — simple to in-depth</li>
+      </ul>
+
+      <button id="pay-btn">Continue to payment</button>
+      <div class="secured-by">Secured by Razorpay</div>
+    </div>
+  </div>
+
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const subscriptionId = params.get("subscription_id");
+    const payBtn = document.getElementById("pay-btn");
+    const cardInner = document.querySelector(".card__inner");
+
+    payBtn.addEventListener("click", () => {
+      if (!subscriptionId) {
+        alert("Missing subscription reference. Please try upgrading again from the extension.");
+        return;
+      }
+
+      const options = {
+        key: window.__RAZORPAY_KEY_ID__,
+        subscription_id: subscriptionId,
+        name: "Explain This",
+        description: "Pro subscription — ₹100/month",
+        theme: { color: "#7c5cff" },
+        handler: function (response) {
+          cardInner.innerHTML = `
+            <div class="brand-mark"></div>
+            <div class="success-state">
+              <h1>You're Pro now 🎉</h1>
+              <p class="subtitle">You can close this tab and return to the extension.</p>
+            </div>
+          `;
+        },
+        modal: {
+          ondismiss: function () {
+            console.log("Checkout closed without completing payment.");
+          }
+        }
+      };
+
+      const rzp = new Razorpay(options);
+      rzp.open();
+    });
+  </script>
+</body>
+</html>

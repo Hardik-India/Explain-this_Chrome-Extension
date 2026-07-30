@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Explain This</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="brand">
+    <span class="brand__mark"></span>
+    <span class="brand__name">Explain This</span>
+  </div>
+
+  <div class="panel">
+    <div id="status" class="panel__label">Checking status…</div>
+    <div id="quota-bar" class="quota-bar" hidden>
+      <div id="quota-fill" class="quota-bar__fill"></div>
+    </div>
+  </div>
+
+  <div id="logged-out-view" class="view" hidden>
+    <div class="field"><input id="email" type="email" placeholder="Email" /></div>
+    <div class="field"><input id="password" type="password" placeholder="Password" /></div>
+    <button id="submit-btn" class="btn btn--primary">Log In</button>
+    <div id="error-msg" class="error-text" hidden></div>
+    <button id="toggle-mode" class="link-btn">New here? Create an account</button>
+  </div>
+
+  <div id="logged-in-view" class="view" hidden>
+    <button id="upgrade-btn" class="btn btn--gold" hidden>
+      <span>Upgrade to Pro</span>
+      <span class="btn__meta">₹100/mo</span>
+    </button>
+    <button id="logout-btn" class="btn btn--ghost">Log Out</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

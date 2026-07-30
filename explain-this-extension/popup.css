@@ -1,0 +1,272 @@
+/* ===================================================================
+   Explain This — Popup styles
+   Design tokens: ink surfaces + violet→cyan "clarity beam" gradient,
+   gold reserved exclusively for Pro state.
+   =================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --ink-950: #0d0e1f;
+  --ink-900: #14152c;
+  --ink-800: #1c1d3d;
+  --ink-border: rgba(255, 255, 255, 0.08);
+  --ink-border-hi: rgba(255, 255, 255, 0.16);
+
+  --text-hi: #f1f2fb;
+  --text-lo: #9496ba;
+  --text-faint: #6668895e;
+
+  --violet: #7c5cff;
+  --cyan: #22d3ee;
+  --beam: linear-gradient(135deg, #7c5cff 0%, #22d3ee 100%);
+
+  --gold: #f5b942;
+  --gold-2: #fb923c;
+  --gold-grad: linear-gradient(135deg, #f5b942 0%, #fb923c 100%);
+
+  --danger: #ff6b6b;
+  --danger-bg: rgba(255, 107, 107, 0.1);
+
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 300px;
+  margin: 0;
+  padding: 18px;
+  background: radial-gradient(120% 140% at 15% 0%, #1a1b3a 0%, var(--ink-950) 55%);
+  color: var(--text-hi);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ---------- Brand header ---------- */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.brand__mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--beam);
+  position: relative;
+  flex-shrink: 0;
+  box-shadow: 0 0 14px rgba(124, 92, 255, 0.45);
+}
+
+.brand__mark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 8px;
+  height: 8px;
+  background: var(--ink-950);
+  clip-path: polygon(0 0, 100% 0, 100% 30%, 35% 30%, 35% 45%, 90% 45%, 90% 65%, 35% 65%, 35% 100%, 0 100%);
+}
+
+.brand__name {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 14.5px;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Status panel ---------- */
+
+.panel {
+  background: var(--ink-900);
+  border: 1px solid var(--ink-border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+.panel__label {
+  font-size: 12.5px;
+  color: var(--text-lo);
+  line-height: 1.4;
+}
+
+.panel__label.is-pro {
+  color: transparent;
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-weight: 600;
+}
+
+.panel__label.is-error {
+  color: var(--danger);
+}
+
+.quota-bar {
+  margin-top: 10px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--ink-800);
+  overflow: hidden;
+}
+
+.quota-bar__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--beam);
+  transition: width 0.35s ease;
+}
+
+.quota-bar__fill.is-gold {
+  background: var(--gold-grad);
+}
+
+/* ---------- Loading beam (signature motif, reused across the extension) ---------- */
+
+.beam-loading {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--violet), var(--cyan), transparent);
+  background-size: 200% 100%;
+  animation: beamSweep 1.3s ease-in-out infinite;
+}
+
+@keyframes beamSweep {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ---------- Fields ---------- */
+
+.view[hidden] {
+  display: none;
+}
+
+.field {
+  margin-bottom: 8px;
+}
+
+input {
+  width: 100%;
+  padding: 9px 11px;
+  background: var(--ink-900);
+  border: 1px solid var(--ink-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-hi);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+input::placeholder {
+  color: var(--text-lo);
+}
+
+input:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(124, 92, 255, 0.15);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.btn--primary {
+  background: var(--beam);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(124, 92, 255, 0.3);
+}
+
+.btn--primary:hover {
+  box-shadow: 0 6px 20px rgba(124, 92, 255, 0.45);
+}
+
+.btn--gold {
+  background: var(--gold-grad);
+  color: #1a1206;
+  box-shadow: 0 4px 16px rgba(245, 185, 66, 0.3);
+}
+
+.btn--gold:hover {
+  box-shadow: 0 6px 20px rgba(245, 185, 66, 0.45);
+}
+
+.btn__meta {
+  font-weight: 500;
+  opacity: 0.75;
+  font-size: 11.5px;
+}
+
+.btn--ghost {
+  background: var(--ink-900);
+  color: var(--text-lo);
+  border: 1px solid var(--ink-border);
+}
+
+.btn--ghost:hover {
+  border-color: var(--ink-border-hi);
+  color: var(--text-hi);
+}
+
+.link-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--cyan);
+  font-size: 11.5px;
+  font-family: 'Inter', sans-serif;
+  text-align: center;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.error-text {
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-radius: var(--radius-sm);
+  padding: 7px 9px;
+  font-size: 11.5px;
+  margin-top: 6px;
+  line-height: 1.4;
+}
+
+.error-text[hidden] {
+  display: none;
+}

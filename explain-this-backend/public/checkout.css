@@ -1,0 +1,212 @@
+/* ===================================================================
+   Explain This — Checkout page styles
+   Same token system as the extension: ink surfaces, violet→cyan beam,
+   gold reserved for the Pro price/CTA.
+   =================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --ink-950: #0b0c1a;
+  --ink-900: #14152c;
+  --ink-800: #1c1d3d;
+  --ink-border: rgba(255, 255, 255, 0.09);
+
+  --text-hi: #f1f2fb;
+  --text-lo: #9496ba;
+
+  --violet: #7c5cff;
+  --cyan: #22d3ee;
+  --beam: linear-gradient(135deg, #7c5cff 0%, #22d3ee 100%);
+
+  --gold: #f5b942;
+  --gold-2: #fb923c;
+  --gold-grad: linear-gradient(135deg, #f5b942 0%, #fb923c 100%);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--text-hi);
+  background:
+    radial-gradient(60% 50% at 15% 10%, rgba(124, 92, 255, 0.22), transparent 60%),
+    radial-gradient(50% 45% at 85% 85%, rgba(34, 211, 238, 0.16), transparent 60%),
+    var(--ink-950);
+}
+
+.card {
+  width: 100%;
+  max-width: 380px;
+  background: linear-gradient(180deg, var(--ink-900) 0%, #101126 100%);
+  border: 1px solid var(--ink-border);
+  border-radius: 18px;
+  padding: 0;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  text-align: center;
+}
+
+.card__beam {
+  height: 4px;
+  background: var(--beam);
+}
+
+.card__inner {
+  padding: 32px 28px 28px;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 18px;
+  border-radius: 11px;
+  background: var(--beam);
+  box-shadow: 0 0 26px rgba(124, 92, 255, 0.5);
+  position: relative;
+}
+
+.brand-mark::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 15px;
+  height: 15px;
+  background: var(--ink-900);
+  clip-path: polygon(0 0, 100% 0, 100% 28%, 32% 28%, 32% 42%, 92% 42%, 92% 62%, 32% 62%, 32% 100%, 0 100%);
+}
+
+h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--text-lo);
+  margin: 0 0 22px;
+  line-height: 1.5;
+}
+
+.price {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 2px;
+}
+
+.price__period {
+  font-size: 13px;
+  color: var(--text-lo);
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 26px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.features li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--text-hi);
+}
+
+.features li::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--ink-800);
+  border: 1px solid var(--ink-border);
+  position: relative;
+}
+
+.features li::after {
+  content: "";
+  position: absolute;
+  margin-left: 5px;
+  margin-top: 5px;
+  width: 6px;
+  height: 3px;
+  border-left: 1.5px solid var(--cyan);
+  border-bottom: 1.5px solid var(--cyan);
+  transform: rotate(-45deg);
+}
+
+#pay-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: var(--gold-grad);
+  color: #1a1206;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 22px rgba(245, 185, 66, 0.32);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+#pay-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 26px rgba(245, 185, 66, 0.45);
+}
+
+#pay-btn:active {
+  transform: translateY(0);
+}
+
+.secured-by {
+  margin-top: 16px;
+  font-size: 11px;
+  color: var(--text-lo);
+}
+
+.beam-loading {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--violet), var(--cyan), transparent);
+  background-size: 200% 100%;
+  animation: beamSweep 1.3s ease-in-out infinite;
+  margin-top: 18px;
+}
+
+@keyframes beamSweep {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.success-state h1 {
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
